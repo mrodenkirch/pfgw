@@ -16,7 +16,7 @@
 #define INTDEBUG(X) {printf(#X "=");mpz_out_str(stdout,16,(X).gmp();printf("\n");}
 
 extern char g_cpTestString[70];
-extern int g_CompositeAthenticationLevel;
+extern int g_AuthenticationLevel;
 extern bool g_bHaveFatalError;
 
 //========================================
@@ -423,7 +423,7 @@ void Exponentiator::AddToResults(FactorNode *pFactor)
 
 PFBoolean Exponentiator::CheckForFatalError(const char *caller, int currentIteration, int maxIterations)
 {
-   char  buffer1[200], buffer2[200], buffer3[200];
+   char  buffer1[200], buffer2[200];
    PFBoolean  haveFatalError = PFBoolean::b_false;
 
    // Code "straight" from PRP.
@@ -450,19 +450,10 @@ PFBoolean Exponentiator::CheckForFatalError(const char *caller, int currentItera
 
    if (haveFatalError)
    {
-
-      if (g_CompositeAthenticationLevel == 1)
-         strcpy(buffer3, "(Test aborted, try again using the -a2 (or possibly -a0) switch)");
-      else if (g_CompositeAthenticationLevel == 0)
-         strcpy(buffer3, "(Test aborted, try again using the -a1 switch)");
-      else
-         strcpy(buffer3, "(Test aborted");
-
-      PFWriteErrorToLog(g_cpTestString, buffer1, buffer2, 0, buffer3);
+      PFWriteErrorToLog(g_cpTestString, buffer1, buffer2, 0);
 
       PFPrintfLog("%s\n", buffer1);
       PFPrintfLog("%s\n", buffer2);
-      PFPrintfLog("%s\n", buffer3);
 
       g_dMaxError = gw_get_maxerr(&gwdata);
       g_bHaveFatalError = true;

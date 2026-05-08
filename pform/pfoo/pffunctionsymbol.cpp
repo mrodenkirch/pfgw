@@ -33,7 +33,7 @@
 #include "f_if.h"
 #include "f_length.h"
 
-extern int g_CompositeAthenticationLevel;
+extern int g_AuthenticationLevel;
 extern bool g_bHaveFatalError;
 
 PFFunctionSymbol::PFFunctionSymbol(const PFString &sName)
@@ -64,7 +64,6 @@ void PFFunctionSymbol::ClearPersistentData()
 int PFFunctionSymbol::CallSubroutine(const PFString &sRoutineName,PFSymbolTable *pContext)
 {
    int iRetval=-1;
-   int saveFFTSize;
    PFBoolean bRetval;
 
    IPFSymbol *pSymbol=pContext->LookupSymbol(sRoutineName);
@@ -72,15 +71,11 @@ int PFFunctionSymbol::CallSubroutine(const PFString &sRoutineName,PFSymbolTable 
    {
       PFFunctionSymbol *pF=(PFFunctionSymbol*)pSymbol;
 
-      saveFFTSize = g_CompositeAthenticationLevel;
-      g_bHaveFatalError = false;
-      do
-      {
-         bRetval=pF->CallFunction(pContext);
-         g_CompositeAthenticationLevel++;
-      } while (g_bHaveFatalError);
+      bRetval=pF->CallFunction(pContext);
 
-      g_CompositeAthenticationLevel = saveFFTSize;
+      // The caller will need to handle this
+      if (g_bHaveFatalError)
+         return 0;
 
       if (bRetval)
       {

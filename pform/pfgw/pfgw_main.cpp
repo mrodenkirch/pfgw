@@ -45,7 +45,8 @@ void Imodtest(DWORD x,DWORD y,DWORD *p1, DWORD *p2);
 PFSimpleFile *pFile=NULL;
 PFIni *g_pIni;
 int g_nIterationCnt=2500;
-int g_CompositeAthenticationLevel = 0;   // valid values are 0, 1, 2, 3, 4, 5
+int g_AuthenticationLevel = 0;   // valid values are 0, 1, 2, 3, 4, 5
+bool g_bHaveFatalError;
 int g_ExtraSQFree = 100;
 int g_Cert_Type = -1;
 int g_Cert_Delete = -1;
@@ -660,19 +661,19 @@ int pfgw_main(int argc,char *argv[])
       }
    }
 
-   g_CompositeAthenticationLevel=0;   // always reset (allows multiple runs from WinPFGW)
+   g_AuthenticationLevel = 0;   // always reset (allows multiple runs from WinPFGW)
    pSymbol=psymRuntime->LookupSymbol("_ATHENTICATION");
    if(pSymbol && pSymbol->GetSymbolType()==INTEGER_SYMBOL_TYPE)
    {
       Integer IAuth=*(((PFIntegerSymbol*)pSymbol)->GetValue());
       char *cp = IAuth.Itoa();
-      g_CompositeAthenticationLevel = atoi(cp);
+      g_AuthenticationLevel = atoi(cp);
       delete[] cp;
       // Make sure we are "in range".
-      if (g_CompositeAthenticationLevel < 0)
-         g_CompositeAthenticationLevel = 0;
-      if (g_CompositeAthenticationLevel > 5)
-         g_CompositeAthenticationLevel = 5;
+      if (g_AuthenticationLevel < 0)
+         g_AuthenticationLevel = 0;
+      if (g_AuthenticationLevel > 5)
+         g_AuthenticationLevel = 5;
    }
 
    pSymbol=psymRuntime->LookupSymbol("_THREADS");
@@ -962,7 +963,8 @@ int pfgw_main(int argc,char *argv[])
 
          if (g_bExitNow)
             break;
-         if(sNumber.IsEmpty()) continue;
+
+         if (sNumber.IsEmpty()) continue;
 
          Integer *pResult;
          if (!bResultValid)
@@ -982,7 +984,7 @@ int pfgw_main(int argc,char *argv[])
          psymRuntime->AddSymbol(pN);
 
          // format g_cpTestString
-         if(sNumber.GetLength()<36)
+         if (sNumber.GetLength()<36)
          {
             strcpy(g_cpTestString, LPCTSTR(sNumber));
          }
@@ -1010,7 +1012,7 @@ int pfgw_main(int argc,char *argv[])
 
             // very TEMP fix for P4 failure in SSE2 code.
             unsigned oldCPU_FLAGS = CPU_FLAGS;
-            if((c=='+')||(c=='p')||(c=='P'))
+            if ((c=='+')||(c=='p')||(c=='P'))
             {
                sTestName="morrison";
                sTestShortName="N+1";
@@ -1038,7 +1040,30 @@ int pfgw_main(int argc,char *argv[])
             g_sTestMode += ": ";
             // Force on error checking during testing mode NO MATTER WHAT.
             g_bErrorCheckAllTests = true;
-            int iRetval=PFFunctionSymbol::CallSubroutine(sTestName,pSubContext);
+            int previousAuthenticationLevel = g_AuthenticationLevel;
+            int iRetval;
+
+            while (true)
+            {
+               g_bHaveFatalError = false;
+               iRetval = PFFunctionSymbol::CallSubroutine(sTestName, pSubContext);
+
+               if (!g_bHaveFatalError)
+                  break;
+
+               if (g_AuthenticationLevel == 5)
+               {
+                  PFPrintfStderr("%s failed for all authentication levels\n", LPCTSTR(sNumber));
+                  g_bExitNow = true;
+                  break;
+               }
+
+               g_AuthenticationLevel++;
+               PFPrintfStderr("Test aborted, trying again with -a%u\n", g_AuthenticationLevel);
+            }
+
+            g_AuthenticationLevel = previousAuthenticationLevel;
+
             if (!g_bForceRoundOffChecking)
                g_bErrorCheckAllTests = false;
             g_sTestMode = "";

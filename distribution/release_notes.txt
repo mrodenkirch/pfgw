@@ -1,3 +1,7 @@
+Enhancements to: v4.1.8 - May 8, 2026
+   - Upgrade to gwnum v31.5 to address an issue with Montgomery reduction FFT selection.
+   - Fixed an infinite loop which occurs when Montogemery reduction FFT exceeds MAXERR with primality tests.
+   
 Enhancemnets to: v4.1.7 Development Release - December 29, 2025
    - Upgrade to gwnum v31.4
    

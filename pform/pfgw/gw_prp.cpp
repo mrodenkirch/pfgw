@@ -20,7 +20,7 @@
 // L=1000, 2600 minutes ago (43.3 hours) [400 * 6.5 minutes]
 #define L_BITS   250
 
-extern int g_CompositeAthenticationLevel;
+extern int g_AuthenticationLevel;
 extern const double g_dMaxErrorAllowed;
 extern bool g_FFTSizeOnly;
 extern bool g_bTerseOutput;
@@ -92,7 +92,7 @@ int gwPRP(Integer *N, const char *sNumStr, uint64_t *p_n64ValidationResidue)
          PFPrintf("Switching to Exponentiating using Woltman FFT's\n");
    }
 
-   int fftSize = g_CompositeAthenticationLevel - 1;
+   int fftSize = g_AuthenticationLevel - 1;
    int testResult = -1;
 
    do

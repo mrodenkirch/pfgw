@@ -4,7 +4,7 @@
 #include "pfgw_globals.h"
 
 char g_cpTestString[70];
-bool g_bHaveFatalError;
+extern bool g_bHaveFatalError;
 PFString g_sTestMode;            // This will hold things like "PRP: ", "N+1: ", "F: ", "GF(b,3): ", ...
 
 int PFIterativeSymbol::lastLineLen;
@@ -37,8 +37,6 @@ PFBoolean PFIterativeSymbol::CallFunction(PFSymbolTable *pContext)
    m_pContext=pContext;
    PFBoolean bRetval=OnExecute(pContext);
    DWORD dwFrom=0;
-
-   g_bHaveFatalError = false;
 
    if(dwFrom==0)
    {

@@ -22,7 +22,7 @@ bool GF_b_DoGFFactors;  // tells WinPFGW that we are USING GFFactors.
 static uint32_t *pMap_GF, *_pMap_GF;
 static uint32_t *pMap_xGF[401], *_pMap_xGF[401];
 static bool bGFNMapInit=false;
-extern int g_CompositeAthenticationLevel;
+extern int g_AuthenticationLevel;
 bool CheckForFatalError(const char *caller, GWInteger *gwX, int currentIteration, int maxIterations, int fftSize);
 static int GFNDivisibilityTest(const char *outputFormat, Integer *N, const char *sNumStr, Integer X,
                                int base, int x, int y, int iTotal, Integer *outX);
@@ -229,7 +229,7 @@ static int GFNDivisibilityTest(const char *outputFormat, Integer *N, const char 
    CTimer Timer;
    GWInteger *gwX;
 
-   fftSize = g_CompositeAthenticationLevel - 1;
+   fftSize = g_AuthenticationLevel - 1;
    do
    {
       fftSize++;

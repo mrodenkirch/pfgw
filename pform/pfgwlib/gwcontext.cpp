@@ -26,7 +26,7 @@ double   sumX = 0.0;
 double   sumXX = 0.0;
 double   sumN = 0.0;
 
-extern int g_CompositeAthenticationLevel;
+extern int g_AuthenticationLevel;
 extern bool g_bVerbose;
 extern bool g_bWinPFGW_Verbose;
 
@@ -68,13 +68,13 @@ int CreateModulus(Integer *NN, char *expression, bool kbncdEligible, int increas
    double   k;
    uint32_t b, n;
    int32_t c, d;
- 
+
    StripTrailingWhiteSpace(expression);
 
    if (increaseFFTSize == 0)
-      gwset_larger_fftlen_count(&gwdata, (char) g_CompositeAthenticationLevel);
+      gwset_larger_fftlen_count(&gwdata, (char)g_AuthenticationLevel);
    else
-      gwset_larger_fftlen_count(&gwdata, (char) increaseFFTSize);
+      gwset_larger_fftlen_count(&gwdata, (char)increaseFFTSize);
 
    snprintf(testString, sizeof(testString), "%send1", expression);
 
