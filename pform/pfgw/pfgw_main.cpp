@@ -1059,7 +1059,7 @@ int pfgw_main(int argc,char *argv[])
                }
 
                g_AuthenticationLevel++;
-               PFPrintfStderr("Test aborted, trying again with -a%u\n", g_AuthenticationLevel);
+               PFPrintfLog("Test aborted, trying again with -a%u\n", g_AuthenticationLevel);
             }
 
             g_AuthenticationLevel = previousAuthenticationLevel;
