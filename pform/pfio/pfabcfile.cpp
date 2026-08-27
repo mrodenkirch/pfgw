@@ -18,7 +18,6 @@
 #include "../pfoo/f_factor.h"
 #include "../pfoo/f_vector.h"
 #include "../pfoo/f_issquare.h"
-#include "../pfoo/f_smarandache.h"
 #include "../pfoo/f_sequence.h"
 
 Integer *ex_evaluate(PFSymbolTable *pContext,const PFString &e);

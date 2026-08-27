@@ -157,6 +157,7 @@
       <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|x64'">%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
+    <ClCompile Include="f_alternating-factorial.cpp" />
     <ClCompile Include="f_binomial.cpp">
       <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -367,6 +368,7 @@
     <ClInclude Include="exponentiation.h" />
     <ClInclude Include="exponentiator.h" />
     <ClInclude Include="expr.h" />
+    <ClInclude Include="f_alternating-factorial.h" />
     <ClInclude Include="f_binomial.h" />
     <ClInclude Include="f_copeland-erdos.h" />
     <ClInclude Include="f_cyclotomic.h" />

@@ -490,6 +490,7 @@ C.1. Expression-parts
       Smr(x,y) reverse Smarandache         Smr(12,6) --> 1211109876
       SmW(x)   Smarandache-Wellin          SmW(13)   --> 23571113 (all primes <= 13)
       SmWp(x)  Smarandache-Wellin          SmWp(13)  --> 2357111317192329313741 (primes by index <= 13)
+      AF(x)    Alternating Factorial       AF(7)     --> 7! - 5! + 3! - 2! + 1!
       CE(x)    Copeland-Erdos              CE(11)    --> 23571113171 (11 digits of concatenation of primes)
       lucasU(p,q,x) generalized (p,q)-Lucas sequence (U part)
       lucasV(p,q,x) generalized (p,q)-Lucas sequence (V part)

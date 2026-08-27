@@ -1,6 +1,5 @@
 #include "pfoopch.h"
 #include <primesieve.hpp>
-#include "f_smarandache-wellin.h"
 #include "f_copeland-erdos.h"
 #include "symboltypes.h"
 #include "pfintegersymbol.h"
