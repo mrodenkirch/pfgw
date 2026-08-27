@@ -1,3 +1,7 @@
+Enhancements to: v4.1.9 - August 27, 2026
+   - Upgrade to gwnum 31.6
+   - Added AF(n) to support alternatind factorials
+   
 Enhancements to: v4.1.8 - May 8, 2026
    - Upgrade to gwnum v31.5 to address an issue with Montgomery reduction FFT selection.
    - Fixed an infinite loop which occurs when Montogemery reduction FFT exceeds MAXERR with primality tests.
